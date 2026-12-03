@@ -1,0 +1,65 @@
+name: publish
+
+# Publish on a version tag. The manual run only performs the checks, so there is
+# no way to publish an untagged commit by accident.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+env:
+  RELEASING: ${{ startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Require the tag to match package.json
+        if: env.RELEASING == 'true'
+        run: |
+          node -e '
+            const version = require("./package.json").version;
+            const tag = process.env.GITHUB_REF_NAME.replace(/^v/, "");
+            if (version !== tag) {
+              console.error(`package.json version ${version} does not match tag ${tag}`);
+              process.exit(1);
+            }
+            console.log(`releasing ${version}`);
+          '
+
+      - name: Test
+        run: node --test test.mjs
+
+      - name: Check what would be published
+        run: node scripts/prepublish-check.mjs
+
+      - name: Verify the token is present
+        if: env.RELEASING == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::Repository secret NPM_TOKEN is missing. Add a granular npm token with Bypass 2FA enabled."
+            exit 1
+          fi
+
+      - name: Publish with provenance
+        if: env.RELEASING == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public

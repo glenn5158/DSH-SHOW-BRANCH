@@ -56,6 +56,16 @@ dsh plugin add https://github.com/glenn5158/DSH-SHOW-BRANCH.git
 - 主要在 Windows + DSH Desktop 上开发和测试；macOS 与 Linux 预期可用但未实测。
 - 分支变化依赖定时检查，不是文件系统监听，因此最长约 8 秒延迟。
 
+## 发布（维护者）
+
+版本号在 `package.json`，发版靠打 tag，由 GitHub Actions 发布：
+
+1. 改 `package.json` 的 `version`，提交。
+2. 打匹配的 tag 并推送：`git tag v0.2.0 && git push --tags`。
+3. 工作流 `.github/workflows/publish.yml` 会先跑测试与打包校验，再用仓库 Secret `NPM_TOKEN` 执行 `npm publish --provenance`；tag 与 `version` 不一致会直接失败。
+
+`NPM_TOKEN` 需要是 npm 的 granular access token：Read and write、限定本包、勾选 **Bypass 2FA**（npm 的发布安全策略要求）。在仓库 Settings → Secrets and variables → Actions 里添加。手动触发该工作流只做检查，不会发布。
+
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
@@ -114,6 +124,16 @@ The plugin has a Host half that reads Git locally and a browser half that only r
 
 - Developed and tested on Windows with DSH Desktop. macOS and Linux are expected to work but are untested.
 - Branch changes are polled rather than watched, so there can be up to ~8 seconds of delay.
+
+## Releasing (maintainers)
+
+The version lives in `package.json`; releases are driven by tags and published by GitHub Actions:
+
+1. Bump `version` in `package.json` and commit.
+2. Tag the matching release and push it: `git tag v0.2.0 && git push --tags`.
+3. `.github/workflows/publish.yml` runs the tests and the pack check, then publishes with `npm publish --provenance` using the repository secret `NPM_TOKEN`. A tag that disagrees with `version` fails before anything is published.
+
+`NPM_TOKEN` must be a granular npm access token: read and write, scoped to this package, with **Bypass 2FA** enabled, which npm's publish policy requires. Add it under Settings → Secrets and variables → Actions. Triggering the workflow manually only runs the checks; it never publishes.
 
 ## License
 
