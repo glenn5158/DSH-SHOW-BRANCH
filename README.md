@@ -22,6 +22,12 @@ dsh-composer-git-branch
 dsh plugin add dsh-composer-git-branch
 ```
 
+包尚未发布到 npm 时，也可以直接从仓库装：
+
+```sh
+dsh plugin add https://github.com/glenn5158/DSH-SHOW-BRANCH.git
+```
+
 装好后打开一个 Git 仓库里的对话即可，无需配置。
 
 ## 行为
@@ -73,6 +79,12 @@ Or from a shell:
 
 ```sh
 dsh plugin add dsh-composer-git-branch
+```
+
+Before the package is published to npm, install straight from the repository:
+
+```sh
+dsh plugin add https://github.com/glenn5158/DSH-SHOW-BRANCH.git
 ```
 
 Then open a conversation inside a Git repository. No configuration.
