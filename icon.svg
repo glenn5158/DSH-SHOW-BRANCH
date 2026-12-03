@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="composer-git-branch-ink" x1="10" y1="8" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6599EB"/>
+      <stop offset="1" stop-color="#5961BE"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#composer-git-branch-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.5 14v8m0 0c0-4.7 10.5-1.4 10.5-8"/>
+    <circle cx="12.5" cy="10.8" r="3.2"/>
+    <circle cx="12.5" cy="25.2" r="3.2"/>
+    <circle cx="23" cy="10.8" r="3.2"/>
+  </g>
+</svg>
