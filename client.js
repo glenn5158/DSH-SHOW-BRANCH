@@ -3,7 +3,10 @@ window.__ModuleLoader__.load({
   factory(require) {
     const React = require('react');
     const h = React.createElement;
-    const slot = 'conversation.composer.dock';
+    // The composer tool row renders in both the hero (blank new Session) and the
+    // active composer, while the dock below the card only renders once a
+    // conversation is under way.
+    const slot = 'conversation.input.left';
     const namespace = 'composer-git-branch';
     const route = '/_dsh-local/git-branch';
     const style = {
@@ -68,7 +71,7 @@ window.__ModuleLoader__.load({
         h('bdi', { style: textStyle }, head.kind === 'detached' ? `${label} ${head.value}` : head.value));
     }
 
-    function DockEntry({ sessionId, t }) {
+    function ToolRowEntry({ sessionId, t }) {
       return sessionId ? h(Branch, { key: sessionId, sessionId, t }) : null;
     }
 
@@ -77,7 +80,7 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(namespace, { en: { branch: 'Git branch', detached: 'Detached HEAD' },
           zh: { branch: 'Git 分支', detached: '游离 HEAD' } }));
-        ctx.slots.inject(slot, () => ctx.slots.register({ name: slot, id: namespace, order: 5, locale: namespace }, DockEntry));
+        ctx.slots.inject(slot, () => ctx.slots.register({ name: slot, id: namespace, order: 10, locale: namespace }, ToolRowEntry));
       },
     };
   },

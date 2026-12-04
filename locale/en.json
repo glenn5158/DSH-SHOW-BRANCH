@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Git branch under composer",
-    "description": "Shows the current Git branch below the message box, using the conversation’s own working directory. Refreshes automatically; shows a short commit ID for detached HEAD. Requires Git on the host. Hides the label outside a repository or when Git cannot read it. Reads Git metadata only and changes nothing. Install with the package name dsh-composer-git-branch."
+    "title": "Git branch in the composer",
+    "description": "Shows the current Git branch in the composer tool row, using the conversation’s own working directory. Visible on a new Session before the first message, refreshed automatically; shows a short commit ID for detached HEAD. Requires Git on the host. Hides the label outside a repository or when Git cannot read it. Reads Git metadata only and changes nothing. Install with the package name dsh-composer-git-branch."
   }
 }

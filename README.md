@@ -1,11 +1,14 @@
-# 输入框下方的 Git 分支 · Git branch under composer
+# 输入框工具栏中的 Git 分支 · Git branch in the composer
 
 [English](#english) | 中文
 
-在 DeepSeek Harness 的对话输入框下方显示**当前会话工作目录**所在的 Git 分支。会话在 worktree 或子目录里时，显示的是那个目录真实的分支，而不是外层猜测。
+在 DeepSeek Harness 的**对话输入框工具栏**里显示当前会话工作目录所在的 Git 分支。会话在 worktree 或子目录里时，显示的是那个目录真实的分支，而不是外层猜测。
 
 ```
-feature/login          ← 标签，输入框正下方
+┌───────────────────────────────────────────┐
+│  … 在这里输入消息 …                        │
+│  ⊕  ⑂ feature/login        [模型]  [发送] │
+└───────────────────────────────────────────┘
 ```
 
 ## 安装
@@ -32,6 +35,7 @@ dsh plugin add https://github.com/glenn5158/DSH-SHOW-BRANCH.git
 
 ## 行为
 
+- **新建会话就能看到**：标签在输入框工具栏里，空白新会话、还没发第一条消息时就已经显示；进入对话后位置不变。
 - 分支切换后自动更新：窗口在前台时约每 8 秒检查一次，窗口重新获得焦点会立即检查。切换会话也会重新读取。
 - **游离 HEAD**：显示「游离 HEAD」加短提交号，不当作普通分支。
 - **非 Git 目录**：不显示任何标签，不报错。子目录会向上找到所属仓库。
@@ -73,9 +77,9 @@ MIT，见 [LICENSE](LICENSE)。
 ---
 
 <a id="english"></a>
-# Git branch under composer
+# Git branch in the composer
 
-Shows the **active Git branch of the conversation's own working directory** below the DeepSeek Harness message box. In a worktree or subdirectory it reports the branch that directory is actually on.
+Shows the **active Git branch of the conversation's own working directory** in the DeepSeek Harness composer tool row. In a worktree or subdirectory it reports the branch that directory is actually on.
 
 ## Install
 
@@ -101,6 +105,7 @@ Then open a conversation inside a Git repository. No configuration.
 
 ## Behavior
 
+- **Visible on a new Session**: the label sits in the composer tool row, so it is there on a blank new Session before the first message, and it does not move once the conversation starts.
 - Refreshes after a branch switch: every ~8 seconds in the foreground, and immediately when the window regains focus. Switching conversations re-reads too.
 - **Detached HEAD** shows "Detached HEAD" plus the short commit ID rather than pretending to be a branch.
 - **Outside a repository** nothing is shown and nothing errors; a subdirectory resolves to its enclosing repository.

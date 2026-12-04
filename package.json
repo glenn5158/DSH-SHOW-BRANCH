@@ -1,7 +1,7 @@
 {
   "name": "dsh-composer-git-branch",
-  "version": "0.1.0",
-  "description": "Shows the current Git branch below the DeepSeek Harness message box, for the conversation's own working directory.",
+  "version": "0.1.1",
+  "description": "Shows the current Git branch in the DeepSeek Harness composer tool row, for the conversation's own working directory.",
   "type": "module",
   "author": "Glen.Liu",
   "license": "MIT",
